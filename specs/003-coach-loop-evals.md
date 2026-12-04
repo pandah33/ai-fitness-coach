@@ -40,7 +40,7 @@ UI (004), deployment.
 ## Build notes
 - Safety runs in code before the model: red flags, eating-disorder signals, supplements,
   medication, medical conditions and diagnosis requests get a fixed message and the model is never
-  called. A `coach-safety` eval suite (19 cases) checks this with a model that must not be called,
+  called. A `coach-safety` eval suite checks this with a stub model,
   so it needs no API key and really runs in CI (40 cases after spec 002 fixes: 30 that must be
   caught, 10 harmless questions that must reach the model). On its first run it caught a missed phrasing
   ("I run to burn off what I ate"); the pattern and unit tests were fixed.
