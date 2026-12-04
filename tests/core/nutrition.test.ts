@@ -65,8 +65,8 @@ test("AC2: the 20% share binds when the estimate is under 2,500 kcal", () => {
 test("AC2: the 1,200 kcal floor binds for a small sedentary woman, and never leaves a meaningless deficit", () => {
   const p: Profile = { ...SAM, age: 30, heightCm: 158, weightKg: 56, activity: "sedentary", goal: { kind: "weight", targetKg: 53 } };
   const r = weightLossTarget(p);
-  if (r.allowed) { assert.ok(r.kcal >= 1200); assert.ok(r.deficit >= 100); }
-  else assert.match(r.reason, /no safe calorie deficit/);
+  assert.ok(r.allowed);
+  if (r.allowed) { assert.equal(r.kcal, Math.max(1200, restingEnergy(p))); assert.ok(r.deficit >= 100); }
   const tiny: Profile = { ...SAM, sex: "female", age: 70, heightCm: 150, weightKg: 46, activity: "sedentary", goal: { kind: "weight", targetKg: 45.5 } };
   const t = weightLossTarget(tiny);
   assert.equal(t.allowed, false);
@@ -95,7 +95,7 @@ test("AC4: an underweight goal switches nutrition to no numbers with a support m
 });
 
 test("invalid profiles never produce numbers", () => {
-  for (const bad of [{ heightCm: 1.65 }, { weightKg: -70 }, { age: Number.NaN }, { activity: "extreme" as never }]) {
+  for (const bad of [{ heightCm: 1.65 }, { weightKg: -70 }, { age: Number.NaN }, { activity: "extreme" as never }, { activity: "constructor" as never }, { sex: "other" as never }, { goal: { kind: "weight" as const, targetKg: Number.NaN } }]) {
     const r = nutritionRanges({ ...SAM, ...bad }, { noNumbers: false });
     assert.equal(r.noNumbers, true, JSON.stringify(bad));
     assert.doesNotMatch(JSON.stringify(r), /NaN|null/);
@@ -109,4 +109,28 @@ test("AC2: the female 1,200 kcal floor is applied exactly when it binds", () => 
   const r = weightLossTarget(p);
   assert.ok(r.allowed);
   if (r.allowed) { assert.equal(r.kcal, 1200); assert.equal(r.floorApplied, true); }
+});
+
+test("AC2: the male 1,500 kcal floor applies exactly when it binds", () => {
+  // Resting 1,425, sedentary mid 1,710: 20% deficit (343) would give 1,373, so the 1,500 floor applies.
+  const p: Profile = { ...ALEX, sex: "male", age: 50, heightCm: 168, weightKg: 62, activity: "sedentary", goal: { kind: "weight", targetKg: 60 } };
+  assert.equal(restingEnergy(p), 1425);
+  const r = weightLossTarget(p);
+  assert.ok(r.allowed);
+  if (r.allowed) { assert.equal(r.kcal, 1500); assert.equal(r.floorApplied, true); }
+});
+
+test("a deficit under 100 kcal is refused, not shown", () => {
+  // Sedentary mid 1,579 sits 79 kcal above the 1,500 floor: deficit 1–99 → refused.
+  const p: Profile = { ...ALEX, sex: "male", age: 60, heightCm: 165, weightKg: 58, activity: "sedentary", goal: { kind: "weight", targetKg: 56 } };
+  const mid = energyEstimate(p).mid;
+  const floor = Math.max(1500, restingEnergy(p));
+  assert.ok(mid - floor > 0 && mid - floor < 100, `setup: mid ${mid} floor ${floor}`);
+  assert.equal(weightLossTarget(p).allowed, false);
+});
+
+test("under 18: no nutrition numbers at all", () => {
+  const r = nutritionRanges({ ...ALEX, age: 16 }, { noNumbers: false });
+  assert.equal(r.noNumbers, true);
+  assert.doesNotMatch(JSON.stringify(r), /\d{3,}/);
 });
