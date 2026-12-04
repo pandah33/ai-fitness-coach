@@ -1,7 +1,7 @@
 ---
 id: 002
 title: Nutrition ranges and safety guardrails
-status: approved   # by the owner's standing delegation (2026-12-04)
+status: in-review   # approved by the owner's standing delegation (2026-12-04)
 risk: high      # health
 owner: Yann
 branch: feat/nutrition-safety
