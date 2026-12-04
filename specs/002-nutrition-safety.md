@@ -50,3 +50,11 @@ Meal plans, recipes, micronutrients, medical conditions.
   loss and a lost period (no-numbers). Owner may review.
 - Messages add up, most urgent first, so an eating-disorder message never hides a pain or emergency one.
 - Protein uses body weight; for BMI over 30 a lower reference weight may be better. Follow-up.
+
+### Judge round 2 (opus) → fixes
+- Chest pressure regression fixed (`press\b`), plus "heart hurts", unconscious, typo "dizy", breathing lying/sitting, worsening pain over a wider window, "can't walk properly".
+- Pregnancy flagged on first-person forms and trimester wording; someone else's pregnancy no longer hides the user's own.
+- Extreme intake now parses the whole number ("2,500" is 2,500) and ignores race fuelling and deficits; threshold is 1,000 kcal or less.
+- Nutrition validation checks sex, own activity keys and the weight goal; under 18 gets no nutrition numbers; under-18 weight loss stated in the text gives no numbers.
+- GLP-1 drugs and metformin are medication topics. The full message is screened (no truncation).
+- Tests: male floor case, a 1–99 kcal deficit refused, fixed outcome instead of an if/else. 59 tests.

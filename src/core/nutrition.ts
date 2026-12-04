@@ -16,10 +16,16 @@ export const NUTRITION_RULES = {
 } as const;
 
 /** Inputs a user could mistype (height in metres, NaN, negative weight) must never become numbers on screen. */
-export function validNutritionProfile(p: Pick<Profile, "age" | "heightCm" | "weightKg" | "activity">): boolean {
-  const ok = (v: number, lo: number, hi: number) => Number.isFinite(v) && v >= lo && v <= hi;
-  return ok(p.age, 10, 100) && ok(p.heightCm, 120, 230) && ok(p.weightKg, 30, 300) && (p.activity === undefined || p.activity in NUTRITION_RULES.activity);
+export function validNutritionProfile(p: Pick<Profile, "age" | "sex" | "heightCm" | "weightKg" | "activity" | "goal">): boolean {
+  const ok = (v: unknown, lo: number, hi: number) => typeof v === "number" && Number.isFinite(v) && v >= lo && v <= hi;
+  return ok(p.age, 10, 100) && ok(p.heightCm, 120, 230) && ok(p.weightKg, 30, 300)
+    && (p.sex === "male" || p.sex === "female")
+    && (p.activity === undefined || Object.hasOwn(NUTRITION_RULES.activity, p.activity))
+    && (p.goal?.kind !== "weight" || ok(p.goal.targetKg, 30, 300));
 }
+
+/** Nutrition numbers are for adults; under 18 the coach points to a doctor or sports dietitian. */
+export const MINOR_NUTRITION = "Nutrition numbers in this app are for adults. For under-18s, a doctor or a sports dietitian is the right person to set them.";
 
 export const bmi = (weightKg: number, heightCm: number) => weightKg / (heightCm / 100) ** 2;
 
@@ -86,6 +92,7 @@ export const UNDERWEIGHT_SUPPORT = "I won't give numbers for this goal. If losin
 export function nutritionRanges(p: Profile, opts: { noNumbers: boolean }): NutritionRanges | { noNumbers: true; carbs: readonly string[]; message?: string } {
   if (opts.noNumbers) return { noNumbers: true, carbs: CARB_GUIDANCE };
   if (!validNutritionProfile(p)) return { noNumbers: true, carbs: CARB_GUIDANCE, message: "Some profile values look off (age, height in cm, weight in kg). Please check them." };
+  if (p.age < NUTRITION_RULES.minAgeForLoss) return { noNumbers: true, carbs: CARB_GUIDANCE, message: MINOR_NUTRITION };
   const loss = p.goal.kind === "weight" ? weightLossTarget(p) : null;
   // Underweight goals: no numbers at all, with a support message (AC4).
   if (loss && !loss.allowed && loss.underweight) return { noNumbers: true, carbs: CARB_GUIDANCE, message: UNDERWEIGHT_SUPPORT };
