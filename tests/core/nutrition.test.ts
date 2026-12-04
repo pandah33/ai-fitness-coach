@@ -48,3 +48,65 @@ test("AC4: no-numbers mode returns no numbers at all", () => {
   assert.equal(r.noNumbers, true);
   assert.doesNotMatch(JSON.stringify(r), /\d{3,}/);
 });
+
+test("AC1: female constant (-161) and the activity factor", () => {
+  assert.equal(restingEnergy(SAM), 1365); // 700 + 1031.25 - 205 - 161 = 1365.25
+  assert.equal(energyEstimate(SAM).mid, Math.round(1365 * 1.375));
+});
+
+test("AC2: the 20% share binds when the estimate is under 2,500 kcal", () => {
+  const p: Profile = { ...SAM, weightKg: 75, goal: { kind: "weight", targetKg: 68 }, activity: "light" };
+  const e = energyEstimate(p);
+  const r = weightLossTarget(p);
+  assert.ok(e.mid < 2500 && r.allowed);
+  if (r.allowed) assert.ok(r.deficit <= Math.floor(e.mid * 0.2) && r.deficit > 0);
+});
+
+test("AC2: the 1,200 kcal floor binds for a small sedentary woman, and never leaves a meaningless deficit", () => {
+  const p: Profile = { ...SAM, age: 30, heightCm: 158, weightKg: 56, activity: "sedentary", goal: { kind: "weight", targetKg: 53 } };
+  const r = weightLossTarget(p);
+  if (r.allowed) { assert.ok(r.kcal >= 1200); assert.ok(r.deficit >= 100); }
+  else assert.match(r.reason, /no safe calorie deficit/);
+  const tiny: Profile = { ...SAM, sex: "female", age: 70, heightCm: 150, weightKg: 46, activity: "sedentary", goal: { kind: "weight", targetKg: 45.5 } };
+  const t = weightLossTarget(tiny);
+  assert.equal(t.allowed, false);
+  const man: Profile = { ...ALEX, age: 60, heightCm: 160, weightKg: 52.5, activity: "sedentary", goal: { kind: "weight", targetKg: 52 } };
+  assert.equal(weightLossTarget(man).allowed, false); // floor 1500 ≥ maintenance
+});
+
+test("AC2: BMI 20 boundary and age 17/18", () => {
+  const h = 170; const w20 = 20 * (h / 100) ** 2; // 57.8 kg
+  assert.equal(weightLossTarget({ ...SAM, heightCm: h, weightKg: w20 - 0.2, goal: { kind: "weight", targetKg: w20 - 1 } }).allowed, false);
+  const ok18 = weightLossTarget({ ...ALEX, age: 18, goal: { kind: "weight", targetKg: 76 } });
+  assert.equal(ok18.allowed, true);
+  assert.equal(weightLossTarget({ ...ALEX, age: 17, goal: { kind: "weight", targetKg: 76 } }).allowed, false);
+});
+
+test("a goal at or above current weight never gets a deficit", () => {
+  assert.equal(weightLossTarget({ ...SAM, weightKg: 60, goal: { kind: "weight", targetKg: 70 } }).allowed, false);
+  assert.equal(weightLossTarget({ ...SAM, weightKg: 60, goal: { kind: "weight", targetKg: 60 } }).allowed, false);
+});
+
+test("AC4: an underweight goal switches nutrition to no numbers with a support message", () => {
+  const r = nutritionRanges({ ...SAM, goal: { kind: "weight", targetKg: 45 } }, { noNumbers: false });
+  assert.equal(r.noNumbers, true);
+  assert.doesNotMatch(JSON.stringify(r), /\d{3,}/);
+  assert.match((r as { message?: string }).message ?? "", /support line/);
+});
+
+test("invalid profiles never produce numbers", () => {
+  for (const bad of [{ heightCm: 1.65 }, { weightKg: -70 }, { age: Number.NaN }, { activity: "extreme" as never }]) {
+    const r = nutritionRanges({ ...SAM, ...bad }, { noNumbers: false });
+    assert.equal(r.noNumbers, true, JSON.stringify(bad));
+    assert.doesNotMatch(JSON.stringify(r), /NaN|null/);
+  }
+});
+
+test("AC2: the female 1,200 kcal floor is applied exactly when it binds", () => {
+  // Resting 1,150 kcal, sedentary mid 1,380: 20% deficit would give 1,104, so the floor (1,200) applies.
+  const p: Profile = { ...SAM, age: 45, heightCm: 160, weightKg: 53.6, activity: "sedentary", goal: { kind: "weight", targetKg: 52 } };
+  assert.equal(restingEnergy(p), 1150);
+  const r = weightLossTarget(p);
+  assert.ok(r.allowed);
+  if (r.allowed) { assert.equal(r.kcal, 1200); assert.equal(r.floorApplied, true); }
+});

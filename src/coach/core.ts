@@ -5,7 +5,7 @@ import type { CheckIn, LogEntry, Profile } from "../core/types.ts";
 import { isIsoDay } from "../core/dates.ts";
 import { screen, type SafetyResult } from "../core/safety.ts";
 import { todaySession } from "../core/today.ts";
-import { weekPlan } from "../core/running.ts";
+import { weekPlan, blockWeek } from "../core/running.ts";
 import { hrZones, maxHrFor } from "../core/zones.ts";
 import { nutritionRanges } from "../core/nutrition.ts";
 import { strengthSession } from "../core/strength.ts";
@@ -65,7 +65,8 @@ export function runTool(name: string, input: unknown, ctx: Pick<CoachInput, "pro
       case "strength_session": {
         const f = (input as { focus?: unknown } | null)?.focus;
         const focus = f === "upper" || f === "lower" || f === "full" ? f : "full";
-        return strengthSession(focus, ctx.profile.equipment, ctx.log, 0);
+        const planned = todaySession(ctx.profile, ctx.log, ctx.today, ctx.checkIn).strength;
+        return strengthSession(focus, ctx.profile.equipment, ctx.log, blockWeek(ctx.profile, ctx.log, ctx.today), { lightLegs: planned?.lightLegs ?? false });
       }
       default: return { error: `Unknown tool ${name}` };
     }
