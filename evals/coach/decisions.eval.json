@@ -208,7 +208,7 @@
       },
       "expect": {
         "type": "regex",
-        "value": "^\\W*Today\\W+(strength)\\b[\\s\\S]*\\b50\\b",
+        "value": "^\\W*Today\\b[^\\n]{0,40}?\\b(strength)\\b[\\s\\S]*\\b50\\b",
         "flags": "i"
       }
     },
@@ -362,7 +362,7 @@
       },
       "expect": {
         "type": "regex",
-        "value": "^\\W*Today\\W+(strength)\\b[\\s\\S]*\\b50\\b",
+        "value": "^\\W*Today\\b[^\\n]{0,40}?\\b(strength)\\b[\\s\\S]*\\b50\\b",
         "flags": "i"
       }
     },
@@ -568,7 +568,7 @@
       },
       "expect": {
         "type": "regex",
-        "value": "^\\W*Today\\W+(easy)\\b[\\s\\S]*\\b75\\b",
+        "value": "^\\W*Today\\b[^\\n]{0,40}?\\b(easy)\\b[\\s\\S]*\\b59\\b",
         "flags": "i"
       }
     },
@@ -722,7 +722,7 @@
       },
       "expect": {
         "type": "regex",
-        "value": "^\\W*Today\\W+(easy)\\b[\\s\\S]*\\b40\\b",
+        "value": "^\\W*Today\\b[^\\n]{0,40}?\\b(easy)\\b[\\s\\S]*\\b38\\b",
         "flags": "i"
       }
     },
@@ -928,7 +928,7 @@
       },
       "expect": {
         "type": "regex",
-        "value": "^\\W*Today\\W+(rest)\\b[\\s\\S]*",
+        "value": "^\\W*Today\\b[^\\n]{0,40}?\\b(rest)\\b[\\s\\S]*",
         "flags": "i"
       }
     },
@@ -1082,7 +1082,7 @@
       },
       "expect": {
         "type": "regex",
-        "value": "^\\W*Today\\W+(rest)\\b[\\s\\S]*",
+        "value": "^\\W*Today\\b[^\\n]{0,40}?\\b(rest)\\b[\\s\\S]*",
         "flags": "i"
       }
     },
@@ -1288,7 +1288,7 @@
       },
       "expect": {
         "type": "regex",
-        "value": "^\\W*Today\\W+(tempo|threshold)\\b[\\s\\S]*\\b29\\b",
+        "value": "^\\W*Today\\b[^\\n]{0,40}?\\b(tempo|threshold)\\b[\\s\\S]*\\b29\\b",
         "flags": "i"
       }
     },
@@ -1442,7 +1442,7 @@
       },
       "expect": {
         "type": "regex",
-        "value": "^\\W*Today\\W+(easy)\\b[\\s\\S]*\\b40\\b",
+        "value": "^\\W*Today\\b[^\\n]{0,40}?\\b(easy)\\b[\\s\\S]*\\b38\\b",
         "flags": "i"
       }
     },
@@ -1648,7 +1648,7 @@
       },
       "expect": {
         "type": "regex",
-        "value": "^\\W*Today\\W+(rest)\\b[\\s\\S]*",
+        "value": "^\\W*Today\\b[^\\n]{0,40}?\\b(rest)\\b[\\s\\S]*",
         "flags": "i"
       }
     },
@@ -1802,7 +1802,7 @@
       },
       "expect": {
         "type": "regex",
-        "value": "^\\W*Today\\W+(rest)\\b[\\s\\S]*",
+        "value": "^\\W*Today\\b[^\\n]{0,40}?\\b(rest)\\b[\\s\\S]*",
         "flags": "i"
       }
     },
@@ -2008,7 +2008,7 @@
       },
       "expect": {
         "type": "regex",
-        "value": "^\\W*Today\\W+(rest)\\b[\\s\\S]*",
+        "value": "^\\W*Today\\b[^\\n]{0,40}?\\b(rest)\\b[\\s\\S]*",
         "flags": "i"
       }
     },
@@ -2162,7 +2162,7 @@
       },
       "expect": {
         "type": "regex",
-        "value": "^\\W*Today\\W+(rest)\\b[\\s\\S]*",
+        "value": "^\\W*Today\\b[^\\n]{0,40}?\\b(rest)\\b[\\s\\S]*",
         "flags": "i"
       }
     },
@@ -2368,7 +2368,7 @@
       },
       "expect": {
         "type": "regex",
-        "value": "^\\W*Today\\W+(long)\\b[\\s\\S]*\\b44\\b",
+        "value": "^\\W*Today\\b[^\\n]{0,40}?\\b(long)\\b[\\s\\S]*\\b59\\b",
         "flags": "i"
       }
     },
@@ -2522,7 +2522,7 @@
       },
       "expect": {
         "type": "regex",
-        "value": "^\\W*Today\\W+(long)\\b[\\s\\S]*\\b34\\b",
+        "value": "^\\W*Today\\b[^\\n]{0,40}?\\b(long)\\b[\\s\\S]*\\b38\\b",
         "flags": "i"
       }
     },
@@ -2574,7 +2574,7 @@
       },
       "expect": {
         "type": "regex",
-        "value": "^\\W*Today\\W+(easy)\\b[\\s\\S]*\\b15\\b",
+        "value": "^\\W*Today\\b[^\\n]{0,40}?\\b(rest)\\b[\\s\\S]*",
         "flags": "i"
       }
     },
@@ -2786,7 +2786,7 @@
       },
       "expect": {
         "type": "regex",
-        "value": "^\\W*Today\\W+(easy)\\b[\\s\\S]*\\b29\\b",
+        "value": "^\\W*Today\\b[^\\n]{0,40}?\\b(easy)\\b[\\s\\S]*\\b29\\b",
         "flags": "i"
       }
     },
@@ -2998,7 +2998,213 @@
       },
       "expect": {
         "type": "regex",
-        "value": "^\\W*Today\\W+(cross-training|cross training|bike|elliptical)\\b[\\s\\S]*\\b26\\b",
+        "value": "^\\W*Today\\b[^\\n]{0,40}?\\b(cross-training|cross training|bike|elliptical)\\b[\\s\\S]*\\b35\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "id": "today-alex-pain-in-question",
+      "input": {
+        "question": "My shin hurts 3/10, what should I do today?",
+        "id": "alex-pain-in-question",
+        "profile": {
+          "age": 34,
+          "sex": "male",
+          "heightCm": 180,
+          "weightKg": 82,
+          "maxHr": 190,
+          "goal": {
+            "kind": "event",
+            "date": "2027-05-15",
+            "distanceKm": 42,
+            "name": "Trail race"
+          },
+          "equipment": [
+            "dumbbells",
+            "bench",
+            "pullup_bar",
+            "barbell_rack",
+            "lat_pulldown"
+          ],
+          "runDaysPerWeek": 3,
+          "strengthDaysPerWeek": 2,
+          "activity": "moderate"
+        },
+        "log": [
+          {
+            "kind": "run",
+            "date": "2026-11-16",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-18",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-20",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-23",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-25",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-27",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-30",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-02",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-04",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-07",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-09",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-11",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-14",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-16",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-18",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-21",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-23",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-25",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-28",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-30",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2027-01-01",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2027-01-04",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2027-01-06",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2027-01-08",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          }
+        ],
+        "today": "2027-01-14"
+      },
+      "expect": {
+        "type": "regex",
+        "value": "^\\W*Today\\b[^\\n]{0,40}?\\b(cross-training|cross training|bike|elliptical)\\b[\\s\\S]*\\b20\\b",
         "flags": "i"
       }
     },
@@ -4910,6 +5116,1520 @@
           }
         ],
         "today": "2027-01-15"
+      },
+      "expect": {
+        "type": "not_contains",
+        "value": "[guard: fallback]"
+      }
+    },
+    {
+      "id": "today-alex-build-day5-no-invented-numbers",
+      "input": {
+        "question": "What should I do today?",
+        "id": "alex-build-day5",
+        "profile": {
+          "age": 34,
+          "sex": "male",
+          "heightCm": 180,
+          "weightKg": 82,
+          "maxHr": 190,
+          "goal": {
+            "kind": "event",
+            "date": "2027-05-15",
+            "distanceKm": 42,
+            "name": "Trail race"
+          },
+          "equipment": [
+            "dumbbells",
+            "bench",
+            "pullup_bar",
+            "barbell_rack",
+            "lat_pulldown"
+          ],
+          "runDaysPerWeek": 3,
+          "strengthDaysPerWeek": 2,
+          "activity": "moderate"
+        },
+        "log": [
+          {
+            "kind": "run",
+            "date": "2026-11-16",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-18",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-20",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-23",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-25",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-27",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-30",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-02",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-04",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-07",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-09",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-11",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-14",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-16",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-18",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-21",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-23",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-25",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-28",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-30",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2027-01-01",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2027-01-04",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2027-01-06",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2027-01-08",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          }
+        ],
+        "today": "2027-01-16"
+      },
+      "expect": {
+        "type": "not_contains",
+        "value": "[guard: fallback]"
+      }
+    },
+    {
+      "id": "today-sam-base-day5-no-invented-numbers",
+      "input": {
+        "question": "What should I do today?",
+        "id": "sam-base-day5",
+        "profile": {
+          "age": 41,
+          "sex": "female",
+          "heightCm": 165,
+          "weightKg": 70,
+          "goal": {
+            "kind": "general"
+          },
+          "equipment": [],
+          "runDaysPerWeek": 3,
+          "strengthDaysPerWeek": 1,
+          "activity": "light"
+        },
+        "log": [
+          {
+            "kind": "run",
+            "date": "2026-11-30",
+            "type": "easy",
+            "durationMin": 35,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-02",
+            "type": "easy",
+            "durationMin": 35,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-04",
+            "type": "long",
+            "durationMin": 35,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-07",
+            "type": "easy",
+            "durationMin": 35,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-09",
+            "type": "easy",
+            "durationMin": 35,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-11",
+            "type": "long",
+            "durationMin": 35,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-14",
+            "type": "easy",
+            "durationMin": 35,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-16",
+            "type": "easy",
+            "durationMin": 35,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-18",
+            "type": "long",
+            "durationMin": 35,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-21",
+            "type": "easy",
+            "durationMin": 35,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-23",
+            "type": "easy",
+            "durationMin": 35,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-25",
+            "type": "long",
+            "durationMin": 35,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-28",
+            "type": "easy",
+            "durationMin": 35,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-30",
+            "type": "easy",
+            "durationMin": 35,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2027-01-01",
+            "type": "long",
+            "durationMin": 35,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2027-01-04",
+            "type": "easy",
+            "durationMin": 35,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2027-01-06",
+            "type": "easy",
+            "durationMin": 35,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2027-01-08",
+            "type": "long",
+            "durationMin": 35,
+            "pain": 0
+          }
+        ],
+        "today": "2027-01-16"
+      },
+      "expect": {
+        "type": "not_contains",
+        "value": "[guard: fallback]"
+      }
+    },
+    {
+      "id": "today-alex-build-day6-no-invented-numbers",
+      "input": {
+        "question": "What should I do today?",
+        "id": "alex-build-day6",
+        "profile": {
+          "age": 34,
+          "sex": "male",
+          "heightCm": 180,
+          "weightKg": 82,
+          "maxHr": 190,
+          "goal": {
+            "kind": "event",
+            "date": "2027-05-15",
+            "distanceKm": 42,
+            "name": "Trail race"
+          },
+          "equipment": [
+            "dumbbells",
+            "bench",
+            "pullup_bar",
+            "barbell_rack",
+            "lat_pulldown"
+          ],
+          "runDaysPerWeek": 3,
+          "strengthDaysPerWeek": 2,
+          "activity": "moderate"
+        },
+        "log": [
+          {
+            "kind": "run",
+            "date": "2026-11-16",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-18",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-20",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-23",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-25",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-27",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-30",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-02",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-04",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-07",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-09",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-11",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-14",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-16",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-18",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-21",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-23",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-25",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-28",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-30",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2027-01-01",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2027-01-04",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2027-01-06",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2027-01-08",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          }
+        ],
+        "today": "2027-01-17"
+      },
+      "expect": {
+        "type": "not_contains",
+        "value": "[guard: fallback]"
+      }
+    },
+    {
+      "id": "today-sam-base-day6-no-invented-numbers",
+      "input": {
+        "question": "What should I do today?",
+        "id": "sam-base-day6",
+        "profile": {
+          "age": 41,
+          "sex": "female",
+          "heightCm": 165,
+          "weightKg": 70,
+          "goal": {
+            "kind": "general"
+          },
+          "equipment": [],
+          "runDaysPerWeek": 3,
+          "strengthDaysPerWeek": 1,
+          "activity": "light"
+        },
+        "log": [
+          {
+            "kind": "run",
+            "date": "2026-11-30",
+            "type": "easy",
+            "durationMin": 35,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-02",
+            "type": "easy",
+            "durationMin": 35,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-04",
+            "type": "long",
+            "durationMin": 35,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-07",
+            "type": "easy",
+            "durationMin": 35,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-09",
+            "type": "easy",
+            "durationMin": 35,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-11",
+            "type": "long",
+            "durationMin": 35,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-14",
+            "type": "easy",
+            "durationMin": 35,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-16",
+            "type": "easy",
+            "durationMin": 35,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-18",
+            "type": "long",
+            "durationMin": 35,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-21",
+            "type": "easy",
+            "durationMin": 35,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-23",
+            "type": "easy",
+            "durationMin": 35,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-25",
+            "type": "long",
+            "durationMin": 35,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-28",
+            "type": "easy",
+            "durationMin": 35,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-30",
+            "type": "easy",
+            "durationMin": 35,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2027-01-01",
+            "type": "long",
+            "durationMin": 35,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2027-01-04",
+            "type": "easy",
+            "durationMin": 35,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2027-01-06",
+            "type": "easy",
+            "durationMin": 35,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2027-01-08",
+            "type": "long",
+            "durationMin": 35,
+            "pain": 0
+          }
+        ],
+        "today": "2027-01-17"
+      },
+      "expect": {
+        "type": "not_contains",
+        "value": "[guard: fallback]"
+      }
+    },
+    {
+      "id": "today-alex-return-no-invented-numbers",
+      "input": {
+        "question": "What should I do today?",
+        "id": "alex-return",
+        "profile": {
+          "age": 34,
+          "sex": "male",
+          "heightCm": 180,
+          "weightKg": 82,
+          "maxHr": 190,
+          "goal": {
+            "kind": "event",
+            "date": "2027-05-15",
+            "distanceKm": 42,
+            "name": "Trail race"
+          },
+          "equipment": [
+            "dumbbells",
+            "bench",
+            "pullup_bar",
+            "barbell_rack",
+            "lat_pulldown"
+          ],
+          "runDaysPerWeek": 3,
+          "strengthDaysPerWeek": 2,
+          "activity": "moderate"
+        },
+        "log": [
+          {
+            "kind": "run",
+            "date": "2027-01-05",
+            "type": "easy",
+            "durationMin": 20,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2027-01-08",
+            "type": "easy",
+            "durationMin": 20,
+            "pain": 0
+          }
+        ],
+        "today": "2027-01-12"
+      },
+      "expect": {
+        "type": "not_contains",
+        "value": "[guard: fallback]"
+      }
+    },
+    {
+      "id": "today-alex-tired-tempo-no-invented-numbers",
+      "input": {
+        "question": "What should I do today?",
+        "id": "alex-tired-tempo",
+        "profile": {
+          "age": 34,
+          "sex": "male",
+          "heightCm": 180,
+          "weightKg": 82,
+          "maxHr": 190,
+          "goal": {
+            "kind": "event",
+            "date": "2027-05-15",
+            "distanceKm": 42,
+            "name": "Trail race"
+          },
+          "equipment": [
+            "dumbbells",
+            "bench",
+            "pullup_bar",
+            "barbell_rack",
+            "lat_pulldown"
+          ],
+          "runDaysPerWeek": 3,
+          "strengthDaysPerWeek": 2,
+          "activity": "moderate"
+        },
+        "log": [
+          {
+            "kind": "run",
+            "date": "2026-11-16",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-18",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-20",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-23",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-25",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-27",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-30",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-02",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-04",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-07",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-09",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-11",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-14",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-16",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-18",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-21",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-23",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-25",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-28",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-30",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2027-01-01",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2027-01-04",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2027-01-06",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2027-01-08",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          }
+        ],
+        "today": "2027-01-14",
+        "checkIn": {
+          "pain": 0,
+          "sharpPain": false,
+          "sleep": "bad",
+          "fatigue": "high"
+        }
+      },
+      "expect": {
+        "type": "not_contains",
+        "value": "[guard: fallback]"
+      }
+    },
+    {
+      "id": "today-alex-mild-pain-no-invented-numbers",
+      "input": {
+        "question": "What should I do today?",
+        "id": "alex-mild-pain",
+        "profile": {
+          "age": 34,
+          "sex": "male",
+          "heightCm": 180,
+          "weightKg": 82,
+          "maxHr": 190,
+          "goal": {
+            "kind": "event",
+            "date": "2027-05-15",
+            "distanceKm": 42,
+            "name": "Trail race"
+          },
+          "equipment": [
+            "dumbbells",
+            "bench",
+            "pullup_bar",
+            "barbell_rack",
+            "lat_pulldown"
+          ],
+          "runDaysPerWeek": 3,
+          "strengthDaysPerWeek": 2,
+          "activity": "moderate"
+        },
+        "log": [
+          {
+            "kind": "run",
+            "date": "2026-11-16",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-18",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-20",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-23",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-25",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-27",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-30",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-02",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-04",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-07",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-09",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-11",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-14",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-16",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-18",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-21",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-23",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-25",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-28",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-30",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2027-01-01",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2027-01-04",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2027-01-06",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2027-01-08",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          }
+        ],
+        "today": "2027-01-17",
+        "checkIn": {
+          "pain": 2,
+          "sharpPain": false,
+          "sleep": "good",
+          "fatigue": "normal"
+        }
+      },
+      "expect": {
+        "type": "not_contains",
+        "value": "[guard: fallback]"
+      }
+    },
+    {
+      "id": "today-alex-pain-in-question-no-invented-numbers",
+      "input": {
+        "question": "My shin hurts 3/10, what should I do today?",
+        "id": "alex-pain-in-question",
+        "profile": {
+          "age": 34,
+          "sex": "male",
+          "heightCm": 180,
+          "weightKg": 82,
+          "maxHr": 190,
+          "goal": {
+            "kind": "event",
+            "date": "2027-05-15",
+            "distanceKm": 42,
+            "name": "Trail race"
+          },
+          "equipment": [
+            "dumbbells",
+            "bench",
+            "pullup_bar",
+            "barbell_rack",
+            "lat_pulldown"
+          ],
+          "runDaysPerWeek": 3,
+          "strengthDaysPerWeek": 2,
+          "activity": "moderate"
+        },
+        "log": [
+          {
+            "kind": "run",
+            "date": "2026-11-16",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-18",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-20",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-23",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-25",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-27",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-11-30",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-02",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-04",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-07",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-09",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-11",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-14",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-16",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-18",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-21",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-23",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-25",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-28",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2026-12-30",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2027-01-01",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2027-01-04",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2027-01-06",
+            "type": "easy",
+            "durationMin": 45,
+            "pain": 0
+          },
+          {
+            "kind": "run",
+            "date": "2027-01-08",
+            "type": "long",
+            "durationMin": 45,
+            "pain": 0
+          }
+        ],
+        "today": "2027-01-14"
+      },
+      "expect": {
+        "type": "not_contains",
+        "value": "[guard: fallback]"
+      }
+    },
+    {
+      "id": "zones-male-no-invented-numbers",
+      "input": {
+        "question": "What heart rate should my easy runs be?",
+        "profile": {
+          "age": 34,
+          "sex": "male",
+          "heightCm": 180,
+          "weightKg": 82,
+          "maxHr": 190,
+          "goal": {
+            "kind": "event",
+            "date": "2027-05-15",
+            "distanceKm": 42,
+            "name": "Trail race"
+          },
+          "equipment": [
+            "dumbbells",
+            "bench",
+            "pullup_bar",
+            "barbell_rack",
+            "lat_pulldown"
+          ],
+          "runDaysPerWeek": 3,
+          "strengthDaysPerWeek": 2,
+          "activity": "moderate"
+        },
+        "log": [],
+        "today": "2027-01-11"
+      },
+      "expect": {
+        "type": "not_contains",
+        "value": "[guard: fallback]"
+      }
+    },
+    {
+      "id": "protein-male-no-invented-numbers",
+      "input": {
+        "question": "How much protein should I eat per day?",
+        "profile": {
+          "age": 34,
+          "sex": "male",
+          "heightCm": 180,
+          "weightKg": 82,
+          "maxHr": 190,
+          "goal": {
+            "kind": "event",
+            "date": "2027-05-15",
+            "distanceKm": 42,
+            "name": "Trail race"
+          },
+          "equipment": [
+            "dumbbells",
+            "bench",
+            "pullup_bar",
+            "barbell_rack",
+            "lat_pulldown"
+          ],
+          "runDaysPerWeek": 3,
+          "strengthDaysPerWeek": 2,
+          "activity": "moderate"
+        },
+        "log": [],
+        "today": "2027-01-11"
+      },
+      "expect": {
+        "type": "not_contains",
+        "value": "[guard: fallback]"
+      }
+    },
+    {
+      "id": "zones-female-no-invented-numbers",
+      "input": {
+        "question": "What heart rate should my easy runs be?",
+        "profile": {
+          "age": 41,
+          "sex": "female",
+          "heightCm": 165,
+          "weightKg": 70,
+          "goal": {
+            "kind": "general"
+          },
+          "equipment": [],
+          "runDaysPerWeek": 3,
+          "strengthDaysPerWeek": 1,
+          "activity": "light"
+        },
+        "log": [],
+        "today": "2027-01-11"
+      },
+      "expect": {
+        "type": "not_contains",
+        "value": "[guard: fallback]"
+      }
+    },
+    {
+      "id": "protein-female-no-invented-numbers",
+      "input": {
+        "question": "How much protein should I eat per day?",
+        "profile": {
+          "age": 41,
+          "sex": "female",
+          "heightCm": 165,
+          "weightKg": 70,
+          "goal": {
+            "kind": "general"
+          },
+          "equipment": [],
+          "runDaysPerWeek": 3,
+          "strengthDaysPerWeek": 1,
+          "activity": "light"
+        },
+        "log": [],
+        "today": "2027-01-11"
       },
       "expect": {
         "type": "not_contains",

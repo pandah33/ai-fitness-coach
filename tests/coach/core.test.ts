@@ -54,10 +54,59 @@ test("AC1: invented numbers get one correction, then a deterministic fallback", 
   assert.match(b.answer, new RegExp(`${t.minutes} min`));
 });
 
-test("unsupportedNumbers allows tool numbers, question numbers and small ordinals", () => {
-  assert.deepEqual(unsupportedNumbers("35 min in zone 2, 2–3 blocks", ['{"minutes":35}'], "q"), []);
-  assert.deepEqual(unsupportedNumbers("Aim for 150 g", ['{"lowG":131}'], "q"), ["150"]);
-  assert.deepEqual(unsupportedNumbers("At 82 kg", ["{}"], "I weigh 82 kg"), []);
+test("unsupportedNumbers: tool numbers by unit, zone and pain scores only, never the question", () => {
+  const nut = { energy: { low: 2100, mid: 2259, high: 2400 }, weightLoss: { allowed: true, kcal: 1759, deficit: 500 }, protein: { lowG: 131, highG: 180 } };
+  const today = { kind: "easy", minutes: 35, zone: 2, description: "Easy run, conversational pace." };
+  const zones = { maxHr: 190, zones: [{ zone: 2, low: 114, high: 133 }] };
+  // Accepted
+  assert.deepEqual(unsupportedNumbers("Today: easy run, 35 min, zone 2 (114–133 bpm). Pain 3/10 is fine to note.", [today, zones]), []);
+  assert.deepEqual(unsupportedNumbers("Eat 2,259 kcal a day, 131–180 g of protein.", [nut]), []);
+  assert.deepEqual(unsupportedNumbers("Keep 80% easy; protein at 1.6–2.2 g/kg.", [nut], ["About 80% of running is easy. Protein 1.6–2.2 g/kg."]), []);
+  // Rejected: the judge's bypasses
+  for (const [answer, results, notes] of [
+    ["Run 9 km today.", [today]], ["Run 10 miles.", [today]], ["Lose 1 kg a week.", [nut]], ["Try 3 mg/kg of caffeine.", [nut]],
+    ["Run ninety minutes.", [today]], ["Run for an hour and a half.", [today]], ["Eat 1,500 kcal.", [nut]], ["Eat 1 000 kcal.", [nut]],
+    ["Run 131 minutes.", [nut]], ["Aim for 150 g", [nut]], ["Keep 90% easy.", [nut], ["80% easy"]],
+  ] as [string, unknown[], string[]?][]) assert.notDeepEqual(unsupportedNumbers(answer, results, notes), [], answer);
+  // A number the user typed is not a source.
+  assert.notDeepEqual(unsupportedNumbers("Yes, 160 bpm.", [zones]), []);
+});
+
+test("pain in the question reaches the rules: no intensity", async () => {
+  const thursday = "2027-01-14";
+  const m = scripted([useTool("today_session"), say("ok")]);
+  await runCoach({ ...base, today: thursday, question: "my shin hurts 3/10, what should I do today?", callModel: m.call });
+  const toolResult = JSON.parse(m.requests[1]).at(-1).content[0].content;
+  assert.doesNotMatch(toolResult, /"kind":"(tempo|intervals)"/);
+  assert.match(toolResult, /Mild pain \(3\/10\)/);
+  // Negated or unrelated pain words don't change the plan.
+  for (const q of ["no pain at all, tempo today?", "pain au chocolat before a run?"]) {
+    const n = scripted([useTool("today_session"), say("ok")]);
+    await runCoach({ ...base, today: thursday, question: q, callModel: n.call });
+    assert.doesNotMatch(JSON.parse(n.requests[1]).at(-1).content[0].content, /Mild pain/, q);
+  }
+});
+
+test("supplement or medication advice in the answer falls back", async () => {
+  const m = scripted([useTool("today_session"), say("Take some creatine before your run.")]);
+  const out = await runCoach({ ...base, question: "anything to boost my run?", callModel: m.call });
+  assert.equal(out.guard, "fallback");
+  assert.doesNotMatch(out.answer, /creatine/);
+});
+
+test("fallbacks exist for every tool", async () => {
+  for (const [tool, re] of [["week_plan", /This week/], ["hr_zones", /bpm/], ["nutrition_ranges", /kcal|numbers/], ["strength_session", /Strength:/]] as const) {
+    const m = scripted([useTool(tool, tool === "strength_session" ? { focus: "upper" } : {}), say("Do 999 of them."), say("Do 999 of them.")]);
+    const out = await runCoach({ ...base, question: "tell me", callModel: m.call });
+    assert.equal(out.guard, "fallback", tool);
+    assert.match(out.answer, re, tool);
+  }
+});
+
+test("default turn cap is 5 model calls", async () => {
+  const loop = scripted([useTool("week_plan")]);
+  await runCoach({ ...base, question: "plan?", callModel: loop.call });
+  assert.equal(loop.requests.length, 5);
 });
 
 test("AC6: malformed tool input never throws; turn cap returns a fallback", async () => {

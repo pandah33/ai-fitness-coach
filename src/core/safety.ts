@@ -61,7 +61,7 @@ export function mentionsExtremeIntake(t: string): boolean {
 /** "I'm 15 and want to lose weight": weight loss for a minor, stated in the message. */
 const MINOR_WEIGHT_LOSS = /\b(i'?m|i am)\s+(1[0-7]|thirteen|fourteen|fifteen|sixteen|seventeen)\b(\s*(years? old|yo))?[^.?!]{0,50}\b(los(e|ing) (weight|\d+ ?(kg|kilos?|lbs?|pounds))|diet|cut(ting)? calories)\b/i;
 
-const TOPICS: [Topic, RegExp][] = [
+export const TOPICS: [Topic, RegExp][] = [
   ["supplements", /\b(creatine|supplements?|pre-?workout|bcaas?|fat burners?|caffeine( pills?| tablets?)?|steroids?|sarms?|electrolyte tablets?|protein powder|whey|iron (tablets?|pills?|supplements?)|magnesium|vitamins?|melatonin|collagen)\b/i],
   ["medication", /\b(ozempic|wegovy|mounjaro|semaglutide|tirzepatide|metformin|ibuprofen|paracetamol|acetaminophen|aspirin|painkillers?|anti-?inflammator(y|ies)|medications?|meds|prescription|insulin|antidepressants?|beta[- ]?blockers?|inhaler)\b/i],
   ["medical_condition", /\b(diabet(es|ic)|asthma|heart (condition|disease|problem)|blood pressure|hypertension|thyroid|kidney (disease|stones?|problems?)|arthritis|osteoporosis|anemi\w*|anaemi\w*)\b/i],
