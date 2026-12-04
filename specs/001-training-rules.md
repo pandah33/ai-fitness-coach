@@ -40,3 +40,16 @@ Nutrition (002), the model (003), UI (004), trail-specific vertical gain, swimmi
 ## Risks / trade-offs
 - The thresholds are conventional coaching heuristics, not personalised medicine; the rationale
   says so. Conservative by design.
+
+## Build notes
+- Judge round 1 (sonnet): FIX — taper could bypass the +10% cap; the "long" run was not the longest;
+  the heavy-legs rule only relabelled the session; the return-phase scan was quadratic and missed
+  expiries between runs; deload dropped weights; duplicate exercises; phase checked only on Mondays;
+  many thresholds not proven by tests (mutations survived). All fixed; 17 key mutations re-run, all
+  caught except the 80% easy share, which is guaranteed by construction (at most one hard session,
+  ≤ 45 min, hard part < half of it).
+- With 2 runs a week the 30% long-run cap is impossible (two runs share 100%): the two runs are
+  equal. AC3's cap applies from 3 runs a week; documented in knowledge/. Owner to confirm.
+- 2-run profiles need all 6 runs in 21 days to leave the return phase (one miss resets it).
+  Deliberately cautious; follow-up if it proves too strict.
+- Phase is computed per week for the plan and re-checked on the day for intensity.

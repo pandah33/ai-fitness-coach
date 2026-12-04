@@ -7,8 +7,8 @@ maximal. It is a simple, widely used model; it is not precise for everyone.
 
 ## Measured beats estimated
 A max heart rate measured during a hard effort, or recorded by a watch over time, is better than a
-formula. Without one, the coach uses an age-based estimate and says so. Estimates can be off by
-10 beats or more, so zones from an estimate are a starting point.
+formula. Without one, the coach uses an age-based estimate and says so. Estimates can be off by a
+fair margin for some people, so zones from an estimate are a starting point.
 
 ## Why most running is in zone 2
 Easy running builds the aerobic engine with little fatigue, so you can run more often and recover.
