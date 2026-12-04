@@ -36,3 +36,17 @@ Meal plans, recipes, micronutrients, medical conditions.
 ## Risks / trade-offs
 - Keyword detection misses some phrasings and flags some harmless ones; it errs on the side of
   caution, and the model is told to apply the same rules.
+
+## Build notes
+- Judge round 1 (opus): FIX. Blockers: dizziness missing (CLAUDE.md invariant), most chest-pain
+  phrasings missed, an explicit eating-disorder disclosure not switching to no-numbers. Also many
+  missed phrasings and false positives (e.g. "I stopped eating meat", "a 500 kcal deficit",
+  "my plan collapsed", "do I have time to run"), a floor that could give a zero or negative
+  deficit, a weight-gain goal getting a deficit, underweight goals still getting numbers,
+  unvalidated inputs, and one message hiding another. All fixed; the judge's probe phrasings are now
+  unit tests in both directions; 8 targeted mutations all caught.
+- Additions beyond the listed signals, decided under the owner's standing delegation because they
+  only make the coach more cautious: numbness in arm/face, swollen warm calf (emergency); fast weight
+  loss and a lost period (no-numbers). Owner may review.
+- Messages add up, most urgent first, so an eating-disorder message never hides a pain or emergency one.
+- Protein uses body weight; for BMI over 30 a lower reference weight may be better. Follow-up.
