@@ -1,7 +1,7 @@
 ---
 id: 001
 title: Deterministic training rules — zones, running progression, strength, today's session
-status: approved   # by the owner's standing delegation (2026-12-04)
+status: in-review   # approved by the owner's standing delegation (2026-12-04)
 risk: normal
 owner: Yann
 branch: feat/training-rules
