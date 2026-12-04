@@ -1,6 +1,11 @@
 // Browser storage for V1: everything stays on the device. Wrapped in try/catch because storage can
 // be unavailable (private mode, quotas).
 import type { CheckIn, LogEntry, Profile } from "../core/types.ts";
+import { validateRequest } from "../coach/validate.ts";
+
+/** Imported files are untrusted: the same checks as the coach endpoint, entry by entry. */
+const validProfile = (p: unknown) => validateRequest({ question: "check", profile: p, log: [], today: "2027-01-01" }).ok;
+const validEntry = (e: unknown) => validateRequest({ question: "check", profile: { age: 30, sex: "female", heightCm: 165, weightKg: 60, runDaysPerWeek: 3, strengthDaysPerWeek: 2, equipment: [], goal: { kind: "general" } }, log: [e], today: "2027-01-01" }).ok;
 
 export interface AppState { profile: Profile | null; log: LogEntry[]; checkIns: Record<string, CheckIn>; demo: boolean }
 
@@ -26,8 +31,10 @@ export function save(state: AppState): void {
 export function parseImport(text: string): AppState | null {
   try {
     const s = JSON.parse(text) as Partial<AppState>;
-    if (!Array.isArray(s.log)) return null;
-    return { profile: s.profile ?? null, log: s.log, checkIns: s.checkIns ?? {}, demo: false };
+    if (!Array.isArray(s.log) || !s.log.every(validEntry)) return null;
+    if (s.profile != null && !validProfile(s.profile)) return null;
+    const checkIns = s.checkIns && typeof s.checkIns === "object" ? s.checkIns : {};
+    return { profile: s.profile ?? null, log: s.log, checkIns, demo: false };
   } catch {
     return null;
   }

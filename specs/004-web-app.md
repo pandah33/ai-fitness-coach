@@ -26,3 +26,11 @@ week, check in (sleep, fatigue, pain), and ask the coach.
 
 ## Out of scope
 Accounts, sync, Garmin/Strava import, deployment of `api/coach` (needs access protection first).
+
+## Build notes
+- One screen with five tabs (Today, Week, Log, Coach, Profile), everything stored in `localStorage` under one key; the session token for the coach is stored separately.
+- Imported files go through the same validation as the coach endpoint, entry by entry; a bad file is refused with a message.
+- The demo profile is fictional and its race date moves with today (20 weeks ahead), so the demo never shows a past goal.
+- An error boundary offers to reset this browser's data if stored data ever breaks a screen.
+- AC6: contrast is checked by a unit test on the CSS colour pairs (WCAG formula); layout checked at 390 px in a headless browser (no horizontal scroll, no page errors). Tap targets are 44 px.
+- The Coach tab shows the endpoint's error until `api/coach` is deployed (owner decision pending).

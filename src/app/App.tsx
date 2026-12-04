@@ -6,7 +6,7 @@ import { hrZones, maxHrFor } from "../core/zones.ts";
 import { strengthSession } from "../core/strength.ts";
 import { blockWeek } from "../core/running.ts";
 import { load, save, parseImport, EMPTY, type AppState } from "./storage.ts";
-import { DEMO_PROFILE, demoLog } from "./demo.ts";
+import { demoProfile, demoLog } from "./demo.ts";
 import { askCoach } from "./api.ts";
 
 const todayIso = () => new Date().toISOString().slice(0, 10);
@@ -22,7 +22,7 @@ export function App() {
   useEffect(() => save(state), [state]);
 
   const update = (patch: Partial<AppState>) => setState((s) => ({ ...s, ...patch }));
-  const startDemo = () => { setState({ profile: DEMO_PROFILE, log: demoLog(today), checkIns: {}, demo: true }); setTab("today"); };
+  const startDemo = () => { setState({ profile: demoProfile(today), log: demoLog(today), checkIns: {}, demo: true }); setTab("today"); };
 
   return (
     <div className="app">
@@ -40,7 +40,6 @@ export function App() {
         </nav>
       </header>
       <main className="main">
-        {!state.profile && tab !== "profile" ? null : null}
         {tab === "profile" && <ProfileView state={state} onSave={(profile) => { update({ profile, demo: false }); setTab("today"); }} onDemo={startDemo} onReset={() => setState(EMPTY)} />}
         {state.profile && tab === "today" && <TodayView profile={state.profile} log={state.log} today={today} checkIn={state.checkIns[today]} onCheckIn={(c) => update({ checkIns: { ...state.checkIns, [today]: c } })} />}
         {state.profile && tab === "week" && <WeekView profile={state.profile} log={state.log} today={today} />}

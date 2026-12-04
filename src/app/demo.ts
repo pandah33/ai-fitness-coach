@@ -2,12 +2,13 @@
 import { addDays } from "../core/dates.ts";
 import type { LogEntry, Profile } from "../core/types.ts";
 
-export const DEMO_PROFILE: Profile = {
+/** The race date moves with today, so the demo always has a goal ahead (20 weeks out). */
+export const demoProfile = (today: string): Profile => ({
   age: 34, sex: "male", heightCm: 180, weightKg: 82, maxHr: 190,
-  goal: { kind: "event", date: "2027-05-15", distanceKm: 42, name: "Mountain trail race" },
+  goal: { kind: "event", date: addDays(today, 140), distanceKm: 42, name: "Mountain trail race" },
   equipment: ["dumbbells", "bench", "pullup_bar", "lat_pulldown"],
   runDaysPerWeek: 3, strengthDaysPerWeek: 2, activity: "moderate",
-};
+});
 
 export function demoLog(today: string): LogEntry[] {
   const out: LogEntry[] = [];
