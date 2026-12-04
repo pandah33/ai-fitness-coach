@@ -12,7 +12,7 @@ test("AC7: the knowledge notes state the thresholds the code uses", () => {
   for (const s of [
     "six easy", `${RULES.returnWindowDays} days`, `${RULES.returnStartMinutesPerRun} minutes`, `${RULES.baseWeeksBeforeBuild} weeks`,
     pct(RULES.maxWeeklyIncrease), "fourth week", pct(RULES.cutbackFactor), pct(RULES.longRunMaxShare), pct(RULES.minEasyShare),
-    `${RULES.qualitySpacingHours} hours`, `${RULES.qualityMaxMinutes} minutes`, `${RULES.taperDays} days`, pct(RULES.taperFirstWeek), pct(RULES.taperFinalWeek),
+    `${RULES.qualitySpacingHours} hours`, `${RULES.qualityMaxMinutes} minutes`, `${RULES.minRunMinutes} minutes`, `${RULES.taperDays} days`, pct(RULES.taperFirstWeek), pct(RULES.taperFinalWeek),
   ]) assert.ok(run.includes(s), `running-progression.md is missing "${s}"`);
   assert.equal(RULES.returnRunsNeeded, 6);
   assert.equal(RULES.cutbackEvery, 4);
