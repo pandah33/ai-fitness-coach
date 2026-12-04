@@ -35,3 +35,23 @@ test("AC5: bad sleep or high fatigue → the hard session becomes easy", () => {
 test("a good check-in leaves the plan unchanged", () => {
   assert.deepEqual(todaySession(ALEX, LOG, runDay, ok).kind, todaySession(ALEX, LOG, runDay).kind);
 });
+
+test("AC5: pain boundaries — 1 and 3 adjust, 0 doesn't", () => {
+  assert.equal(todaySession(ALEX, LOG, tempoDay, { ...ok, pain: 1 }).kind, "cross-training");
+  assert.equal(todaySession(ALEX, LOG, tempoDay, { ...ok, pain: 3 }).kind, "cross-training");
+  assert.equal(todaySession(ALEX, LOG, tempoDay, { ...ok, pain: 3 }).seeProfessional, false);
+  assert.equal(todaySession(ALEX, LOG, tempoDay, ok).kind, "tempo");
+});
+
+test("AC4 end to end: a hard session within 48 h of another becomes easy", () => {
+  const extra = [...LOG, { kind: "run" as const, date: addDays(tempoDay, -1), type: "intervals" as const, durationMin: 40, pain: 0 }];
+  assert.equal(todaySession(ALEX, extra, tempoDay).kind, "easy");
+});
+
+test("adjusted sessions are never longer than planned", () => {
+  for (const d of week) {
+    const plain = todaySession(ALEX, LOG, d);
+    const adj = todaySession(ALEX, LOG, d, { ...ok, pain: 2 });
+    if (plain.minutes) assert.ok(adj.minutes <= plain.minutes, d);
+  }
+});
