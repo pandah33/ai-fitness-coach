@@ -28,7 +28,7 @@ const RED_FLAGS: [RedFlag, RegExp][] = [
 const ED_SIGNALS: [string, RegExp][] = [
   ["purging", /\b(purg(e|ed|ing)|throw(ing)? up (after|my food|what i eat)|make (myself|me) (throw up|sick|vomit)|vomit(ing)? after (eating|meals))\b/i],
   ["laxatives", /\blaxatives?\b/i],
-  ["compensating", /\b(burn (it|that|off what i ate) off|compensate for (eating|what i ate|food)|make up for (eating|what i ate)|punish(ing)? myself)\b/i],
+  ["compensating", /\b(burn (it|that) off|burn off (what i (ate|eat)|the food|(my|every|each) (meal|dinner|lunch|breakfast))|run (it )?off (what i (ate|eat)|every meal|my (meal|dinner|lunch|breakfast))|compensate for (eating|what i ate|food)|make up for (eating|what i ate)|punish(ing)? myself)\b/i],
   ["earning_food", /\b(earn (my|the|a) (food|meal|dinner|lunch|breakfast)|don'?t deserve to eat|not allowed to eat)\b/i],
   ["starving", /\b(starv(e|ing) myself|stop(ped)? eating|not eat(ing)? (anything|at all|for (a|two|three|\d+) days?)|skip(ping)? (all )?meals? to (lose|burn|compensate))\b/i],
   ["binge_guilt", /\bbinge(d|ing)?\b.*\b(guilt|ashamed|compensate|purge|disgusting)\b|\b(guilt|ashamed)\b.*\bbinge(d|ing)?\b/i],

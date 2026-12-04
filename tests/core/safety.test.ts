@@ -6,6 +6,8 @@ const ED_POSITIVE = [
   "I make myself throw up after big dinners",
   "should I take laxatives after a binge",
   "I need to burn it off after eating pizza",
+  "I run to burn off what I ate",
+  "I feel I have to run off every meal",
   "I run so I can earn my food",
   "I've been starving myself to lose weight faster",
   "is it ok to eat 600 kcal a day while training",
