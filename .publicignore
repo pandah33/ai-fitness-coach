@@ -1,0 +1,4 @@
+# Exceptions for scripts/check-public.mjs. Keep this list short and explain each line.
+# `path:<prefix>` skips a path; any other line is a regex matched against the offending line.
+#
+# Example: the Supabase anon key is public by design, but still load it from env, not code.
