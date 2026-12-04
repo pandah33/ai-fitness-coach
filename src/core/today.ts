@@ -27,7 +27,7 @@ export function todaySession(profile: Profile, log: LogEntry[], today: string, c
   let s: TodaySession = planned.run
     ? { date: today, kind: planned.run.type === "tempo" || planned.run.type === "intervals" ? "tempo" : planned.run.type === "long" ? "long" : "easy", minutes: planned.run.minutes, zone: planned.run.zone, description: planned.run.description, adjustments, seeProfessional: false, strength: planned.strength }
     : planned.strength
-      ? { date: today, kind: "strength", minutes: 50, zone: null, description: `Strength session (${planned.strength.focus}).`, adjustments, seeProfessional: false, strength: planned.strength }
+      ? { date: today, kind: "strength", minutes: 50, zone: null, description: `Strength session (${planned.strength.focus})${planned.strength.lightLegs ? ", light legs: key run tomorrow" : ""}.`, adjustments, seeProfessional: false, strength: planned.strength }
       : { date: today, kind: "rest", minutes: 0, zone: null, description: "Rest day. A walk or mobility is fine.", adjustments, seeProfessional: false };
 
   // Spacing rules for hard sessions.

@@ -21,9 +21,15 @@ Every fourth week is lighter (about 80% of recent volume). Fitness improves whil
 training, not only while you train.
 
 ## The long run
-The long run is the longest run of the week. With three or more runs a week it stays at or under
+The long run is the longest run of the week. With four or more runs a week it stays at or under
 about 30% of the week's running time, so one session never carries too much of the load; no other
-run is longer. With two runs a week the two runs are the same length.
+run is longer. With two or three runs a week a 30% cap could not fill the week, so the easy runs
+and the long run are the same length. While coming back from a break, all runs are the same short
+length.
+
+## Never too short
+No run is planned under 15 minutes: when the week's time is small, the plan uses fewer, longer
+runs instead.
 
 ## Mostly easy
 At least about 80% of running time stays easy. In practice the plan has at most one hard session a
@@ -33,5 +39,5 @@ heavy leg strength work.
 
 ## Tapering
 In the last 14 days before an event, volume drops (to about 70%, then about 50% of the recent
-peak) so you arrive fresh, and never jumps above +10% of recent weeks. Easy running continues; it
-is the amount that drops.
+peak) so you arrive fresh, and never jumps above +10% of recent weeks. Easy running continues, hard sessions stop, and the
+overall amount drops.

@@ -111,7 +111,7 @@ export function weekVolumeTarget(profile: Profile, log: LogEntry[], day: string)
 export interface PlannedDay {
   date: string;
   run?: { type: RunType; minutes: number; zone: 1 | 2 | 3 | 4; hardMinutes: number; description: string };
-  strength?: { focus: "upper" | "lower" | "full"; heavyLegs: boolean };
+  strength?: { focus: "upper" | "lower" | "full"; heavyLegs: boolean; lightLegs: boolean };
   rest: boolean;
 }
 
@@ -125,41 +125,62 @@ export function weekPlan(profile: Profile, log: LogEntry[], day: string): { phas
   const ws = weekStart(day);
   const phase = determinePhase(profile, log, ws);
   const target = weekVolumeTarget(profile, log, day);
-  const nRuns = Math.min(6, Math.max(2, Math.round(profile.runDaysPerWeek)));
-  const runDays = RUN_DAYS[nRuns];
-  const longIdx = runDays[runDays.length - 1];
-  const qualityIdx = phase.phase === "build" && nRuns >= 3 ? runDays[1] : null;
+  const T = target.minutes;
 
-  // The long run is the longest run of the week. From 3 runs a week it is capped at 30% of the week;
-  // with 2 runs that cap is impossible (two runs share 100%), so they split evenly. No run is longer
-  // than the long run, so the plan may stay under the target; it never goes over it.
-  const longMin = phase.phase === "return" || nRuns < 3 ? Math.floor(target.minutes / nRuns) : Math.floor(target.minutes * RULES.longRunMaxShare);
-  const qualityMin = qualityIdx === null ? 0 : Math.min(RULES.qualityMaxMinutes, Math.floor(target.minutes * RULES.qualityShare), longMin);
-  const hard = qualityIdx === null ? 0 : Math.min(Math.floor(qualityMin * 0.45), Math.floor(target.minutes * (1 - RULES.minEasyShare)));
-  const otherCount = nRuns - 1 - (qualityIdx === null ? 0 : 1);
-  const easyMin = otherCount > 0 ? Math.min(longMin, Math.floor((target.minutes - longMin - qualityMin) / otherCount)) : 0;
-  const fit = (m: number) => (m >= RULES.minRunMinutes ? m : 0);
+  // Minutes per run for n run days. From 4 runs a week (outside the return phase) the long run is
+  // capped at 30% and stays the longest run. With 2–3 runs a 30% cap can't fill the week without
+  // another run being longer, so the non-quality runs are equal; return-phase runs are all equal.
+  const allocate = (n: number) => {
+    const qIdx = phase.phase === "build" && n >= 3 ? RUN_DAYS[n][1] : null;
+    const qualityMin = qIdx === null ? 0 : Math.min(RULES.qualityMaxMinutes, Math.floor(T * RULES.qualityShare));
+    const steadyRuns = n - (qIdx === null ? 0 : 1);
+    let longMin: number, easyMin: number;
+    if (n >= 4 && phase.phase !== "return") {
+      longMin = Math.floor(T * RULES.longRunMaxShare);
+      easyMin = Math.min(longMin, Math.floor((T - longMin - qualityMin) / (steadyRuns - 1)));
+    } else {
+      longMin = easyMin = Math.floor((T - qualityMin) / steadyRuns);
+    }
+    const shortest = Math.min(longMin, n > 1 ? easyMin : longMin, qIdx === null ? Infinity : qualityMin);
+    return { qIdx, qualityMin, longMin, easyMin, shortest };
+  };
+  // Fewer, longer runs rather than runs under the minimum.
+  let nRuns = Math.min(6, Math.max(2, Math.round(profile.runDaysPerWeek)));
+  let plan = allocate(nRuns);
+  while (nRuns > 2 && plan.shortest < RULES.minRunMinutes) plan = allocate(--nRuns);
+  if (T < 2 * RULES.minRunMinutes) nRuns = T > 0 ? 1 : 0;
+  if (nRuns <= 1) plan = { qIdx: null, qualityMin: 0, longMin: T, easyMin: 0, shortest: T };
+  const runDays = nRuns === 0 ? [] : nRuns === 1 ? [6] : RUN_DAYS[nRuns];
+  const longIdx = runDays.length ? runDays[runDays.length - 1] : -1;
+  const qualityIdx = plan.qIdx;
+  const { qualityMin, longMin, easyMin } = plan;
+  const hard = qualityIdx === null ? 0 : Math.min(Math.floor(qualityMin * 0.45), Math.floor(T * (1 - RULES.minEasyShare)));
 
-  // Strength: avoid the day before the long run and before quality for heavy-leg sessions.
+  // Strength days (Mon, Thu, Fri, Wed preferred), never on the long-run day. Lower-body sessions go
+  // to days that are not the day before a key run; if none is left, legs stay light that day.
   const nStrength = Math.min(3, Math.max(0, Math.round(profile.strengthDaysPerWeek)));
-  // Preferred strength days (Mon, Thu, Fri, Wed), never on the long-run day.
-  const strengthDays = [0, 3, 4, 2].filter((d) => d !== longIdx).slice(0, nStrength);
+  const keyDays = [longIdx, qualityIdx].filter((x): x is number => x !== null && x >= 0);
+  const beforeKey = (i: number) => keyDays.includes(i + 1);
+  const chosen = [0, 3, 4, 2].filter((d) => d !== longIdx).slice(0, nStrength);
+  const focuses: ("upper" | "lower" | "full")[] = nStrength === 1 ? ["full"] : chosen.map((_, k) => (k % 2 === 0 ? "lower" : "upper"));
+  const order = [...chosen].sort((x, y) => Number(beforeKey(x)) - Number(beforeKey(y))); // safe days first
+  const legFocus = focuses.filter((f) => f !== "upper");
+  const assignment = new Map<number, "upper" | "lower" | "full">();
+  order.forEach((d, k) => assignment.set(d, k < legFocus.length ? legFocus[k] : "upper"));
+
   const days: PlannedDay[] = [];
   for (let i = 0; i < 7; i++) {
     const date = addDays(ws, i);
     const d: PlannedDay = { date, rest: false };
     if (runDays.includes(i)) {
-      if (i === longIdx && fit(longMin)) d.run = { type: "long", minutes: longMin, zone: 2, hardMinutes: 0, description: "Long run, steady and easy, zone 2." };
-      else if (i === qualityIdx && fit(qualityMin)) d.run = { type: "tempo", minutes: qualityMin, zone: 4, hardMinutes: hard, description: `Warm up, ${hard} min at threshold (zone 4) in 2–3 blocks, cool down.` };
-      else if (i !== longIdx && i !== qualityIdx && fit(easyMin)) d.run = { type: "easy", minutes: easyMin, zone: 2, hardMinutes: 0, description: "Easy run, conversational, zone 2." };
+      if (i === longIdx) d.run = { type: "long", minutes: longMin, zone: 2, hardMinutes: 0, description: "Long run, steady and easy, zone 2." };
+      else if (i === qualityIdx) d.run = { type: "tempo", minutes: qualityMin, zone: 4, hardMinutes: hard, description: `Warm up, ${hard} min at threshold (zone 4) in 2–3 blocks, cool down.` };
+      else d.run = { type: "easy", minutes: easyMin, zone: 2, hardMinutes: 0, description: "Easy run, conversational, zone 2." };
     }
-    if (strengthDays.includes(i)) {
-      const dayBeforeKey = i + 1 === longIdx || i + 1 === qualityIdx;
-      let focus: "upper" | "lower" | "full" = nStrength === 1 ? "full" : strengthDays.indexOf(i) % 2 === 0 ? "lower" : "upper";
-      // Never heavy legs the day before the long run or a hard run: a lower session becomes upper,
-      // a full-body session keeps light legs only.
-      if (dayBeforeKey && focus === "lower") focus = "upper";
-      d.strength = { focus, heavyLegs: focus !== "upper" && !dayBeforeKey };
+    const focus = assignment.get(i);
+    if (focus) {
+      const light = focus !== "upper" && beforeKey(i);
+      d.strength = { focus, heavyLegs: focus !== "upper" && !light, lightLegs: light };
     }
     d.rest = !d.run && !d.strength;
     days.push(d);
@@ -179,7 +200,7 @@ export function heavyLegsYesterday(log: LogEntry[], today: string): boolean {
 }
 
 export function qualityAllowed(phase: Phase, log: LogEntry[], today: string): { allowed: boolean; reason?: string } {
-  if (phase === "return" || phase === "base") return { allowed: false, reason: `No intensity in the ${phase} phase.` };
+  if (phase === "return" || phase === "base" || phase === "taper") return { allowed: false, reason: `No intensity in the ${phase} phase.` };
   const q = lastQualityRun(log, today);
   if (q && hoursBetween(q.date, today) < RULES.qualitySpacingHours) return { allowed: false, reason: "Less than 48 h since the last hard session." };
   if (heavyLegsYesterday(log, today)) return { allowed: false, reason: "Heavy leg session yesterday." };

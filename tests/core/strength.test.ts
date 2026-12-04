@@ -16,6 +16,7 @@ test("AC6: only exercises the equipment allows; bodyweight fallback", () => {
 test("AC6: double progression — +2.5 kg only when every set hit 12", () => {
   assert.equal(nextLoad(goblet, log([12, 12, 12])).loadKg, 18.5);
   assert.equal(nextLoad(goblet, log([12, 12, 10])).loadKg, 16);
+  assert.equal(nextLoad(goblet, log([11, 11, 11])).loadKg, 16); // 11 is not the top of the range
   assert.equal(nextLoad(goblet, []).loadKg, null);
 });
 

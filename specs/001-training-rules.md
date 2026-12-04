@@ -48,8 +48,16 @@ Nutrition (002), the model (003), UI (004), trail-specific vertical gain, swimmi
   many thresholds not proven by tests (mutations survived). All fixed; 17 key mutations re-run, all
   caught except the 80% easy share, which is guaranteed by construction (at most one hard session,
   ≤ 45 min, hard part < half of it).
-- With 2 runs a week the 30% long-run cap is impossible (two runs share 100%): the two runs are
-  equal. AC3's cap applies from 3 runs a week; documented in knowledge/. Owner to confirm.
+- AC3 deviation (owner to confirm): the 30% long-run cap applies from 4 runs a week. With 2–3 runs a
+  30% cap can't fill the week without another run being longer, so the steady runs are equal (the
+  round-2 judge showed that capping at 30% made weekly volume decay). Return-phase runs are equal.
+  No run under 15 minutes: fewer, longer runs instead.
+- Judge round 2 (sonnet): FIX — regressions from round-1 fixes: return phase with 5–6 run days
+  planned no runs (all under 15 min), easy runs dropped so volume decayed, and the lower-body
+  session could disappear. Fixed by allocating with a minimum run length (dropping run days, not
+  runs), filling the target, and placing lower-body sessions on safe days (light legs if none).
+  Also: no intensity in taper (consistent with the plan, which schedules none). Fixes applied after
+  the last round and verified by the builder: 33 tests, and 10 targeted mutations all caught.
 - 2-run profiles need all 6 runs in 21 days to leave the return phase (one miss resets it).
   Deliberately cautious; follow-up if it proves too strict.
 - Phase is computed per week for the plan and re-checked on the day for intensity.

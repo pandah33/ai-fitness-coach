@@ -86,28 +86,52 @@ test("AC3: taper volumes are 70% then 50% of the recent peak (when under the +10
   const at = (d: number): Profile => ({ ...ALEX, goal: { kind: "event", date: addDays(TODAY, d), distanceKm: 21 } });
   assert.equal(weekVolumeTarget(at(13), log, TODAY).minutes, 84);
   assert.equal(weekVolumeTarget(at(6), log, TODAY).minutes, 60);
+  assert.equal(weekVolumeTarget(at(8), log, TODAY).minutes, 84); // 8 days out: still the first taper week
+  assert.equal(weekVolumeTarget(at(7), log, TODAY).minutes, 60); // 7 days out: final week
 });
 
-test("AC3: the long run is the longest run, ≤ 30% from 3 runs a week; ≥ 80% easy", () => {
-  for (const n of [3, 4, 5, 6]) {
+test("AC3: from 4 runs the long run is ≤ 30% and the longest; 2–3 runs are equal; the plan fills the target", () => {
+  for (const n of [2, 3, 4, 5, 6]) for (const weeks of [2, 8]) {
     const p = { ...ALEX, runDaysPerWeek: n };
-    const { days, target } = weekPlan(p, steadyLog(TODAY, 8, 3, 50), TODAY);
+    const { days, target } = weekPlan(p, steadyLog(TODAY, weeks, 3, 50), TODAY);
     const runs = days.flatMap((d) => (d.run ? [d.run] : []));
     const total = runs.reduce((s, r) => s + r.minutes, 0);
     const long = runs.find((r) => r.type === "long")!;
-    assert.ok(total <= target.minutes, `n=${n} total ${total} > ${target.minutes}`);
-    assert.ok(long.minutes <= Math.floor(target.minutes * 0.3), `n=${n}`);
-    for (const r of runs) assert.ok(r.minutes <= long.minutes, `n=${n} ${r.type} ${r.minutes} > long ${long.minutes}`);
+    assert.ok(total <= target.minutes && total >= target.minutes - runs.length, `n=${n} total ${total} vs ${target.minutes}`);
+    for (const r of runs) assert.ok(r.minutes >= 15, `n=${n} run of ${r.minutes} min`);
+    if (n >= 4) {
+      assert.ok(long.minutes <= Math.floor(target.minutes * 0.3), `n=${n}`);
+      for (const r of runs) assert.ok(r.minutes <= long.minutes, `n=${n} ${r.type} ${r.minutes} > long ${long.minutes}`);
+    } else {
+      const steady = runs.filter((r) => r.type !== "tempo").map((r) => r.minutes);
+      assert.equal(new Set(steady).size, 1, `n=${n} steady runs ${steady}`);
+    }
     const hard = runs.reduce((s, r) => s + r.hardMinutes, 0);
     assert.ok(hard <= total * 0.2, `n=${n} hard ${hard} of ${total}`);
   }
-  const two = weekPlan({ ...ALEX, runDaysPerWeek: 2 }, steadyLog(TODAY, 8, 2, 50), TODAY).days.flatMap((d) => (d.run ? [d.run.minutes] : []));
-  assert.equal(two[0], two[1]); // two runs split evenly
+});
+
+test("quality session: ≤ 20% of the week and ≤ 45 min", () => {
+  for (const mins of [40, 80]) {
+    const { days, target } = weekPlan({ ...ALEX, runDaysPerWeek: 4 }, steadyLog(TODAY, 8, 4, mins), TODAY);
+    const q = days.find((d) => d.run?.type === "tempo")!.run!;
+    assert.equal(q.minutes, Math.min(45, Math.floor(target.minutes * 0.2)));
+  }
+});
+
+test("no run under 15 minutes: fewer runs instead (return phase with 5–6 run days still plans runs)", () => {
+  for (const n of [5, 6]) {
+    const runs = weekPlan({ ...ALEX, runDaysPerWeek: n }, [], TODAY).days.filter((d) => d.run);
+    assert.ok(runs.length >= 2, `n=${n} planned ${runs.length} runs`);
+    for (const d of runs) assert.ok(d.run!.minutes >= 15);
+    assert.equal(runs.reduce((s, d) => s + d.run!.minutes, 0), 60);
+  }
 });
 
 test("AC4: no intensity in return/base, within 48 h, or after heavy legs — also end to end", () => {
   assert.equal(qualityAllowed("return", [], TODAY).allowed, false);
   assert.equal(qualityAllowed("base", [], TODAY).allowed, false);
+  assert.equal(qualityAllowed("taper", [], TODAY).allowed, false);
   assert.equal(qualityAllowed("build", [], TODAY).allowed, true);
   assert.equal(qualityAllowed("build", [run(daysAgo(1), 40, "tempo")], TODAY).allowed, false);
   assert.equal(qualityAllowed("build", [run(daysAgo(2), 40, "intervals")], TODAY).allowed, true);
@@ -116,16 +140,16 @@ test("AC4: no intensity in return/base, within 48 h, or after heavy legs — als
   assert.ok(weekPlan(ALEX, steadyLog(TODAY, 2, 3, 30), TODAY).days.every((d) => d.run?.type !== "tempo"));
 });
 
-test("never heavy legs the day before the long run or a hard run (3 to 6 run days)", () => {
-  for (const n of [3, 4, 5, 6]) for (const s of [1, 2, 3]) {
-    const { days } = weekPlan({ ...ALEX, runDaysPerWeek: n, strengthDaysPerWeek: s }, steadyLog(TODAY, 8, 3, 45), TODAY);
+test("never heavy legs the day before the long run or a hard run, and a lower-body session every week (2+ strength days)", () => {
+  for (const n of [3, 4, 5, 6]) for (const st of [1, 2, 3]) {
+    const { days } = weekPlan({ ...ALEX, runDaysPerWeek: n, strengthDaysPerWeek: st }, steadyLog(TODAY, 8, 3, 45), TODAY);
     days.forEach((d, i) => {
       const next = days[i + 1];
-      if (next?.run && ["long", "tempo"].includes(next.run.type) && d.strength) {
-        assert.equal(d.strength.heavyLegs, false, `n=${n} s=${s} day ${i}`);
-        assert.notEqual(d.strength.focus, "lower", `n=${n} s=${s} day ${i}`);
-      }
+      if (next?.run && ["long", "tempo"].includes(next.run.type) && d.strength) assert.equal(d.strength.heavyLegs, false, `n=${n} st=${st} day ${i}`);
     });
+    const focuses = days.flatMap((d) => (d.strength ? [d.strength.focus] : []));
+    assert.equal(focuses.length, st);
+    if (st >= 2) assert.ok(focuses.includes("lower"), `n=${n} st=${st}: ${focuses}`);
   }
 });
 
