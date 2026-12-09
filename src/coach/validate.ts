@@ -17,6 +17,14 @@ const EQUIPMENT = new Set(["dumbbells", "barbell_rack", "bench", "pullup_bar", "
 
 export type Valid = { ok: true; question: string; profile: Profile; log: LogEntry[]; today: string; checkIn?: CheckIn } | { ok: false; error: string };
 
+export const LIMITS = { weightKg: [30, 250], heightCm: [120, 230], age: [12, 100], runDays: [2, 6], strengthDays: [0, 3] } as const;
+
+export function validCheckIn(v: unknown): v is CheckIn {
+  const x = v as Record<string, unknown> | null;
+  return !!x && typeof x === "object" && only(x, ["pain", "sharpPain", "sleep", "fatigue"])
+    && num(x.pain, 0, 10) && typeof x.sharpPain === "boolean" && ["good", "ok", "bad"].includes(x.sleep as string) && ["low", "normal", "high"].includes(x.fatigue as string);
+}
+
 export function validateRequest(body: unknown): Valid {
   const b = body as Record<string, unknown> | null;
   if (!b || typeof b !== "object") return { ok: false, error: "Invalid body" };
@@ -28,7 +36,7 @@ export function validateRequest(body: unknown): Valid {
   if (!p || typeof p !== "object" || !only(p, ["age", "sex", "heightCm", "weightKg", "maxHr", "runDaysPerWeek", "strengthDaysPerWeek", "equipment", "goal", "activity"])
     || (p.activity !== undefined && !ACTIVITY.has(p.activity as string))) return { ok: false, error: "Invalid profile" };
   if (!num(p.age, 12, 100) || (p.sex !== "male" && p.sex !== "female") || !num(p.heightCm, 120, 230) || !num(p.weightKg, 30, 250)
-    || (p.maxHr !== undefined && !num(p.maxHr, 120, 230)) || !int(p.runDaysPerWeek, 0, 7) || !int(p.strengthDaysPerWeek, 0, 7)
+    || (p.maxHr !== undefined && !num(p.maxHr, 120, 230)) || !int(p.runDaysPerWeek, 2, 6) || !int(p.strengthDaysPerWeek, 0, 3)
     || !Array.isArray(p.equipment) || !p.equipment.every((e) => EQUIPMENT.has(e as string)) || !p.goal || typeof p.goal !== "object") {
     return { ok: false, error: "Invalid profile" };
   }
@@ -46,9 +54,7 @@ export function validateRequest(body: unknown): Valid {
     if (e.kind !== "run" && e.kind !== "strength") return { ok: false, error: "Invalid log entry" };
   }
   const c = b.checkIn as Record<string, unknown> | undefined;
-  const checkInOk = (x: Record<string, unknown> | null) => !!x && typeof x === "object" && only(x, ["pain", "sharpPain", "sleep", "fatigue"])
-    && num(x.pain, 0, 10) && typeof x.sharpPain === "boolean" && ["good", "ok", "bad"].includes(x.sleep as string) && ["low", "normal", "high"].includes(x.fatigue as string);
-  if (c !== undefined && !checkInOk(c)) {
+  if (c !== undefined && !validCheckIn(c)) {
     return { ok: false, error: "Invalid check-in" };
   }
   return { ok: true, question: q, profile: p as unknown as Profile, log: b.log as LogEntry[], today: b.today as string, checkIn: c as CheckIn | undefined };

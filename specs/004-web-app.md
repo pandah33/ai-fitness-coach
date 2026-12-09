@@ -34,3 +34,12 @@ Accounts, sync, Garmin/Strava import, deployment of `api/coach` (needs access pr
 - An error boundary offers to reset this browser's data if stored data ever breaks a screen.
 - AC6: contrast is checked by a unit test on the CSS colour pairs (WCAG formula); layout checked at 390 px in a headless browser (no horizontal scroll, no page errors). Tap targets are 44 px.
 - The Coach tab shows the endpoint's error until `api/coach` is deployed (owner decision pending).
+
+### Judge round 1 (opus) → fixes
+- Log entries can be edited (form filled from the entry, replaced in place); strength entries have focus and heavy-legs fields. Exercises and loads per set are kept when editing but not editable yet (follow-up).
+- Every new entry goes through the endpoint's validator; the date is required. `load()` drops saved entries, profiles and check-ins that fail validation, so one bad entry can't break every screen.
+- Profile limits come from the validator (`LIMITS`); day counts are integers 2–6 runs and 0–3 strength sessions in both places.
+- Imported check-ins are validated and keyed by ISO day.
+- The runner's block shows sets × reps from `src/core`, not a hard-coded string.
+- "Delete my data" also removes the coach access code.
+- Switching tabs moves focus to the section heading. Demo race date asserted 20 weeks ahead. 85 tests.
