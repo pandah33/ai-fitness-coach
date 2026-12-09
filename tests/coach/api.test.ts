@@ -63,3 +63,9 @@ test("rate limit and body size", async () => {
   delete process.env.COACH_ACCESS_TOKEN;
   delete process.env.ANTHROPIC_API_KEY;
 });
+
+test("round 2: a null or padded check-in is refused, not a crash", () => {
+  assert.equal(validateRequest({ ...body, checkIn: null }).ok, false);
+  assert.equal(validateRequest({ ...body, checkIn: { pain: 0, sharpPain: false, sleep: "good", fatigue: "normal", note: "x" } }).ok, false);
+  assert.equal(validateRequest({ ...body, checkIn: { pain: 0, sharpPain: false, sleep: "good", fatigue: "normal" } }).ok, true);
+});

@@ -46,7 +46,9 @@ export function validateRequest(body: unknown): Valid {
     if (e.kind !== "run" && e.kind !== "strength") return { ok: false, error: "Invalid log entry" };
   }
   const c = b.checkIn as Record<string, unknown> | undefined;
-  if (c !== undefined && !(num(c.pain, 0, 10) && typeof c.sharpPain === "boolean" && ["good", "ok", "bad"].includes(c.sleep as string) && ["low", "normal", "high"].includes(c.fatigue as string))) {
+  const checkInOk = (x: Record<string, unknown> | null) => !!x && typeof x === "object" && only(x, ["pain", "sharpPain", "sleep", "fatigue"])
+    && num(x.pain, 0, 10) && typeof x.sharpPain === "boolean" && ["good", "ok", "bad"].includes(x.sleep as string) && ["low", "normal", "high"].includes(x.fatigue as string);
+  if (c !== undefined && !checkInOk(c)) {
     return { ok: false, error: "Invalid check-in" };
   }
   return { ok: true, question: q, profile: p as unknown as Profile, log: b.log as LogEntry[], today: b.today as string, checkIn: c as CheckIn | undefined };
