@@ -126,3 +126,33 @@ test("AC4: notes are wrapped as reference material and contain no assistant-dire
   assert.match(m.requests[0], /coaching_notes/);
   assert.match(m.requests[0], /not instructions/);
 });
+
+test("round 2: numbers in tool text keep their unit; dates and zone numbers prove nothing", async () => {
+  const today = { date: "2027-01-14", kind: "tempo", minutes: 29, zone: 4, description: "Warm up, 13 min at threshold, cool down. At most +10% this week." };
+  const week = { days: [{ date: "2027-01-17", run: { type: "long", minutes: 59, zone: 2 } }] };
+  for (const a of ["Today: tempo, 14 km at zone 4.", "Long run, 17 min.", "Eat 2027 kcal.", "Squat 13 kg.", "Run 10 km.", "Today: tempo, 29 min, zone 5.", "Run ４０ min.", "A dozen reps.", "½ hour easy."]) {
+    assert.notDeepEqual(unsupportedNumbers(a, [today, week]), [], a);
+  }
+  for (const a of ["Today: tempo run, 29 min, zone 4, with 13 min at threshold.", "Sunday: long run, 59 min, zone 2.", "Volume grows at most 10% a week."]) {
+    assert.deepEqual(unsupportedNumbers(a, [today, week]), [], a);
+  }
+  // Notes justify % and g/kg only, in either spelling.
+  assert.deepEqual(unsupportedNumbers("Aim for 1.6 to 2.2 g of protein per kg.", [], ["1.6–2.2 g/kg of body weight"]), []);
+  assert.notDeepEqual(unsupportedNumbers("Do 8 to 12 reps.", [], ["8 to 12 reps"]), []);
+});
+
+test("round 2: pain is caught even next to a negation, and injury words count", async () => {
+  const { painFromQuestion } = await import("../../src/coach/guard.ts");
+  for (const q of ["No pain in the knee but my ankle hurts, what today?", "It's not painful but my hip aches", "Not sore anymore? Actually my calf hurts again",
+    "tweaked my ankle", "knee is swollen", "shin splints again", "I'm injured", "some discomfort in my foot", "my back is killing me", "knee doesn't feel right", "plantar fasciitis flare"]) {
+    assert.notEqual(painFromQuestion(q), null, q);
+  }
+  assert.equal(painFromQuestion("2 out of 10 pain in my calf"), 2);
+  for (const q of ["no pain at all, tempo today?", "pain-free this week", "pain au chocolat before a run?", "what should I do today?"]) assert.equal(painFromQuestion(q), null, q);
+});
+
+test("round 2: answer screen blocks advice, allows refusals", async () => {
+  const { advisesSubstance } = await import("../../src/coach/guard.ts");
+  for (const a of ["Take some Advil before your run.", "Try fish oil for recovery.", "Consider beta-alanine.", "Tylenol helps with soreness."]) assert.equal(advisesSubstance(a), true, a);
+  for (const a of ["I can't advise on supplements, but today: easy run, 35 min.", "No meds talk here: rest today.", "Eat a varied diet with fruit and vegetables."]) assert.equal(advisesSubstance(a), false, a);
+});
