@@ -43,3 +43,8 @@ Accounts, sync, Garmin/Strava import, deployment of `api/coach` (needs access pr
 - The runner's block shows sets × reps from `src/core`, not a hard-coded string.
 - "Delete my data" also removes the coach access code.
 - Switching tabs moves focus to the section heading. Demo race date asserted 20 weeks ahead. 85 tests.
+
+### Judge round 2 (opus) → fixes, verified by command only (last round)
+- Edit keeps a reference to the entry, not its position; deleting another row or importing a file no longer redirects the edit. Checked in a headless browser with the judge's scenario (edit, delete the oldest row, save): no entry lost.
+- A stored profile that is only out of range (older form allowed 300 kg) is clamped to `LIMITS`; one that can't be repaired is copied to a backup key before anything is saved, never dropped silently.
+- Profile tab has a focusable h1 when a profile exists. Limits tests tightened (both inputs, 1/7 runs and 4 strength sessions refused). 87 tests.

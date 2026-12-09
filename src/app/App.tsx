@@ -134,25 +134,28 @@ function WeekView({ profile, log, today }: { profile: Profile; log: LogEntry[]; 
 function LogView({ state, today, onChange, onImport }: { state: AppState; today: string; onChange: (l: LogEntry[]) => void; onImport: (s: AppState) => void }) {
   const blank = { date: today, type: "easy" as RunType | "strength", minutes: 30, pain: 0, focus: "full" as StrengthLog["focus"], heavyLegs: true };
   const [form, setForm] = useState(blank);
-  const [editing, setEditing] = useState<number | null>(null);
+  // The entry being edited, by reference: indexes shift when rows are deleted or a file is imported.
+  const [editing, setEditing] = useState<LogEntry | null>(null);
   const [error, setError] = useState<string | null>(null);
   const indexed = state.log.map((e, i) => ({ e, i })).sort((a, b) => (a.e.date < b.e.date ? 1 : -1));
 
   const submit = () => {
-    const keep = editing !== null ? state.log[editing] : null;
+    const at = editing ? state.log.indexOf(editing) : -1;
+    if (editing && at < 0) { setEditing(null); setForm(blank); setError("That entry no longer exists; nothing was changed."); return; }
+    const keep = editing;
     const entry: LogEntry = form.type === "strength"
       ? { kind: "strength", date: form.date, focus: form.focus, heavyLegs: form.heavyLegs, exercises: keep?.kind === "strength" ? keep.exercises : [] }
       : { kind: "run", date: form.date, type: form.type, durationMin: clamp(form.minutes, 1, 600), pain: clamp(form.pain, 0, 10) };
     // Same checks as imports and the coach endpoint: a bad entry never reaches storage.
     if (!validEntry(entry) || entry.date > today) { setError("Check the date and the numbers: this entry can't be saved."); return; }
     setError(null);
-    onChange(editing === null ? [...state.log, entry] : state.log.map((x, i) => (i === editing ? entry : x)));
+    onChange(at < 0 ? [...state.log, entry] : state.log.map((x, i) => (i === at ? entry : x)));
     setEditing(null);
     setForm(blank);
   };
   const edit = (i: number) => {
     const e = state.log[i];
-    setEditing(i);
+    setEditing(e);
     setForm(e.kind === "run" ? { ...blank, date: e.date, type: e.type, minutes: e.durationMin, pain: e.pain } : { ...blank, date: e.date, type: "strength", focus: e.focus, heavyLegs: e.heavyLegs });
     document.getElementById("log-h")?.focus();
   };
@@ -194,7 +197,7 @@ function LogView({ state, today, onChange, onImport }: { state: AppState; today:
         <div className="row"><h2 className="h2">History</h2>
           <span className="row gap">
             <button onClick={exportFile}>Export</button>
-            <label className="file">Import<input type="file" accept="application/json" onChange={async (e) => { const f = e.target.files?.[0]; if (!f) return; const s = parseImport(await f.text()); if (s) { setError(null); onImport(s); } else setError("That file isn't a training-log export."); }} /></label>
+            <label className="file">Import<input type="file" accept="application/json" onChange={async (e) => { const f = e.target.files?.[0]; if (!f) return; const s = parseImport(await f.text()); if (s) { setError(null); setEditing(null); setForm(blank); onImport(s); } else setError("That file isn't a training-log export."); }} /></label>
           </span>
         </div>
         {indexed.length === 0 ? <p className="muted">Nothing logged yet.</p> : (
@@ -204,7 +207,7 @@ function LogView({ state, today, onChange, onImport }: { state: AppState; today:
                 <span>{e.date} · {e.kind === "run" ? `${label(e.type)} ${e.durationMin} min${e.pain ? ` · pain ${e.pain}` : ""}` : `Strength (${e.focus}${e.heavyLegs ? ", heavy legs" : ""})`}</span>
                 <span className="row gap">
                   <button aria-label={`Edit ${e.date} ${e.kind}`} onClick={() => edit(i)}>Edit</button>
-                  <button aria-label={`Delete ${e.date} ${e.kind}`} onClick={() => { onChange(state.log.filter((_, j) => j !== i)); if (editing === i) { setEditing(null); setForm(blank); } }}>Delete</button>
+                  <button aria-label={`Delete ${e.date} ${e.kind}`} onClick={() => { onChange(state.log.filter((_, j) => j !== i)); if (editing === e) { setEditing(null); setForm(blank); } }}>Delete</button>
                 </span>
               </li>
             ))}
@@ -257,7 +260,7 @@ function ProfileView({ state, onSave, onDemo, onReset }: { state: AppState; onSa
         </div>
       )}
       <form className="card" onSubmit={(e) => { e.preventDefault(); onSave(p); }}>
-        <h2 className="h2">{p0 ? "Your profile" : "Set up"}</h2>
+        {p0 ? <h1 id="profile-h" className="h1" tabIndex={-1}>Your profile</h1> : <h2 className="h2">Set up</h2>}
         <div className="grid2">
           <label>Age<input type="number" min={18} max={LIMITS.age[1]} required value={p.age} onChange={(e) => set({ age: Number(e.target.value) })} /></label>
           <label>Sex (for energy estimates)<select value={p.sex} onChange={(e) => set({ sex: e.target.value as Profile["sex"] })}><option value="female">Female</option><option value="male">Male</option></select></label>

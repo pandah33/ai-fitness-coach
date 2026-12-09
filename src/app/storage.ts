@@ -1,7 +1,7 @@
 // Browser storage for V1: everything stays on the device. Wrapped in try/catch because storage can
 // be unavailable (private mode, quotas).
 import type { CheckIn, LogEntry, Profile } from "../core/types.ts";
-import { validateRequest, validCheckIn } from "../coach/validate.ts";
+import { validateRequest, validCheckIn, LIMITS } from "../coach/validate.ts";
 import { isIsoDay } from "../core/dates.ts";
 
 /** Keeps only check-ins keyed by an ISO day with valid values. */
@@ -19,6 +19,17 @@ export interface AppState { profile: Profile | null; log: LogEntry[]; checkIns: 
 
 const KEY = "ai-fitness-coach:v1";
 export const TOKEN_KEY = "ai-fitness-coach:token";
+export const BACKUP_KEY = "ai-fitness-coach:v1-backup";
+
+/** Brings values that are only out of range (from an older version of the form) back within LIMITS. */
+export function repairProfile(p: Profile): Profile | null {
+  if (validProfile(p)) return p;
+  const clamp = (v: unknown, [lo, hi]: readonly [number, number], round = false) => typeof v === "number" && Number.isFinite(v) ? Math.min(hi, Math.max(lo, round ? Math.round(v) : v)) : v;
+  const fixed = { ...p, weightKg: clamp(p.weightKg, LIMITS.weightKg), heightCm: clamp(p.heightCm, LIMITS.heightCm), age: clamp(p.age, LIMITS.age),
+    runDaysPerWeek: clamp(p.runDaysPerWeek, LIMITS.runDays, true), strengthDaysPerWeek: clamp(p.strengthDaysPerWeek, LIMITS.strengthDays, true),
+    goal: p.goal?.kind === "weight" ? { ...p.goal, targetKg: clamp(p.goal.targetKg, LIMITS.weightKg) } : p.goal } as Profile;
+  return validProfile(fixed) ? fixed : null;
+}
 
 /** Deletes everything this app stored in the browser, including the coach access code. */
 export function clearAll(): void {
@@ -32,7 +43,12 @@ export function load(): AppState {
     if (!raw) return EMPTY;
     const s = JSON.parse(raw) as Partial<AppState>;
     // Saved data is checked too: one bad entry must not break every screen after a reload.
-    const profile = s.profile && validProfile(s.profile) ? s.profile : null;
+    let profile = s.profile ? repairProfile(s.profile) : null;
+    if (s.profile && !profile) {
+      // Never lose a profile silently: keep the raw copy before the app saves over it.
+      try { localStorage.setItem(BACKUP_KEY, raw); } catch { /* ignore */ }
+      profile = null;
+    }
     const log = Array.isArray(s.log) ? s.log.filter(validEntry) : [];
     return { profile, log, checkIns: cleanCheckIns(s.checkIns), demo: !!s.demo && !!profile };
   } catch {

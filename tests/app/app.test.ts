@@ -62,9 +62,35 @@ test("judge 004: profile limits match the endpoint (a 280 kg weight is refused b
   const p = { ...demoProfile("2027-01-11"), weightKg: 280 };
   assert.equal(validateRequest({ question: "q", profile: p, log: [], today: "2027-01-11" }).ok, false);
   assert.equal(parseImport(JSON.stringify({ profile: p, log: [] })), null);
-  assert.match(readFileSync("src/app/App.tsx", "utf8"), /max=\{LIMITS\.weightKg\[1\]\}/);
+  const app = readFileSync("src/app/App.tsx", "utf8");
+  assert.equal((app.match(/max=\{LIMITS\.weightKg\[1\]\}/g) ?? []).length, 2, "weight and target weight use the shared limit");
+  assert.doesNotMatch(app, /max=\{300\}/);
+  for (const bad of [{ runDaysPerWeek: 1 }, { runDaysPerWeek: 7 }, { strengthDaysPerWeek: 4 }, { runDaysPerWeek: 2.5 }]) {
+    assert.equal(validateRequest({ question: "q", profile: { ...demoProfile("2027-01-11"), ...bad }, log: [], today: "2027-01-11" }).ok, false, JSON.stringify(bad));
+  }
 });
 
 test("judge 004: no hard-coded training numbers in the UI", () => {
   assert.doesNotMatch(readFileSync("src/app/App.tsx", "utf8"), /\d+\s*×\s*\d+/);
+});
+
+test("judge 004 r2: an out-of-range saved profile is repaired, an unrepairable one is backed up, never lost silently", async () => {
+  const store = new Map<string, string>();
+  (globalThis as unknown as { localStorage: unknown }).localStorage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v), removeItem: (k: string) => void store.delete(k) };
+  const { load, BACKUP_KEY } = await import("../../src/app/storage.ts");
+  const today = "2027-01-11";
+  store.set("ai-fitness-coach:v1", JSON.stringify({ profile: { ...demoProfile(today), weightKg: 280, runDaysPerWeek: 7 }, log: [], checkIns: {} }));
+  const repaired = load();
+  assert.equal(repaired.profile?.weightKg, 250);
+  assert.equal(repaired.profile?.runDaysPerWeek, 6);
+  const broken = JSON.stringify({ profile: { ...demoProfile(today), sex: "?" }, log: [], checkIns: {} });
+  store.set("ai-fitness-coach:v1", broken);
+  assert.equal(load().profile, null);
+  assert.equal(store.get(BACKUP_KEY), broken);
+});
+
+test("judge 004 r2: edits target the entry, not its position", () => {
+  const app = readFileSync("src/app/App.tsx", "utf8");
+  assert.match(app, /useState<LogEntry \| null>\(null\)/);
+  assert.match(app, /state\.log\.indexOf\(editing\)/);
 });
