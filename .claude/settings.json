@@ -1,0 +1,11 @@
+{
+  "model": "opus",
+  "extraKnownMarketplaces": {
+    "ai-dev-harness": {
+      "source": { "source": "github", "repo": "pandah33/ai-dev-harness" }
+    }
+  },
+  "enabledPlugins": {
+    "ai-dev-harness@ai-dev-harness": true
+  }
+}
